@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Panel domowy</title>
+<style>
+body{font:17px/1.6 system-ui,sans-serif;max-width:38rem;margin:12vh auto;padding:0 1.25rem;color:#1d2a2c;background:#f6f8f7}
+h1{font-size:1.8rem;line-height:1.2}
+#zgoda{border:1px solid #9bb5b0;border-radius:8px;padding:1rem 1.25rem;background:#fff}
+button{font:inherit;padding:.6rem 1.1rem;border:0;border-radius:6px;background:#0b5c55;color:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>Panel domowy</h1>
+<p>Wewnętrzne narzędzie do obsługi ogłoszeń na kontach OLX rodziny, za zgodą posiadacza każdego konta: podgląd ogłoszeń, statystyk i wiadomości. Nie jest usługą dla innych osób i nie pobiera cudzych ogłoszeń.</p>
+<div id="zgoda" hidden>
+<p id="opis">Zgoda udzielona. Skopiuj adres tej strony i wklej go w terminalu w ciągu 10 minut. Nikomu go nie wysyłaj.</p>
+<button id="kopiuj" type="button">Skopiuj adres</button>
+</div>
+<script>
+const q=new URLSearchParams(location.search),k=document.getElementById("kopiuj");
+if(q.has("code")||q.has("error"))document.getElementById("zgoda").hidden=false;
+if(q.has("error")){document.getElementById("opis").textContent="OLX nie udzielił zgody. Uruchom łączenie konta jeszcze raz.";k.hidden=true}
+k.onclick=async()=>{try{await navigator.clipboard.writeText(location.href);k.textContent="Skopiowano"}catch{k.textContent="Skopiuj adres z paska przeglądarki"}};
+</script>
+</body>
+</html>
